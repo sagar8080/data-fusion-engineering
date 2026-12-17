@@ -1,14 +1,16 @@
-```
-    ____          __            ______              _             
-   / __ \ ____ _ / /_ ____ _   / ____/__  __ _____ (_)____   ____ 
-  / / / // __ `// __// __ `/  / /_   / / / // ___// // __ \ / __ \
- / /_/ // /_/ // /_ / /_/ /  / __/  / /_/ /(__  )/ // /_/ // / / /
-/_____/ \__,_/ \__/ \__,_/  /_/     \__,_//____//_/ \____//_/ /_/ 
+# NYC road safety data pipeline
 
-- In the storm of data, we fuse insights for safer paths.
-```
+How do weather, traffic speed and taxi activity relate to crash severity in New York City? Our University of Maryland team built a batch pipeline on Google Cloud to study that question.
 
-# Analyzing the Impact of Weather, Traffic, and Taxi Usage on Road Safety in NYC
+[Architecture](#data-architecture) · [SQL analysis](./analyze/analytical_queries.sql) · [Dashboard](#dashboard) · [Engineering notes by Sagar Das](https://sagardas.info/writing/nyc-vehicle-crashes/)
+
+| Stage | Implementation |
+| --- | --- |
+| [Ingest](./ingest/) | Scheduled jobs collect traffic speeds, collision records, weather observations and taxi trips. Cloud Storage holds the raw files. |
+| [Load](./load/) and [transform](./transform/) | PySpark jobs run on Dataproc. The resulting tables land in BigQuery. |
+| [Analyze](./analyze/) | SQL queries feed an Apache Superset dashboard. [View the PDF](./data_fusion_dashboard.pdf) |
+
+The [engineering write-up](https://sagardas.info/writing/nyc-vehicle-crashes/) explains why we chose batch processing, how we sized each batch and when we would revisit orchestration.
 
 ## Team Description
 
@@ -62,7 +64,7 @@ The interplay between weather conditions, traffic patterns, and taxi usage plays
 - TLC trip data - https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
 
 ## Data Architecture
-![Alt text](./data_fusion_architecture.svg)
+![Google Cloud architecture for the NYC road safety pipeline](./data_fusion_architecture.svg)
 
 
 ### GCP Resources Utilized
@@ -446,7 +448,7 @@ The SQL scripts housed in the [analytical_queries](./analyze/analytical_queries.
 ## Dashboard
 Here is a dashboard that we developed based on the queries accessible in the [analytical_queries](./analyze/analytical_queries.sql). Superset was leveraged because of it's advanced visualizations, ease of use, better flexibility over Looker, and seamless installation in our local and compute environments.
 
-![Alt text](./data-fusion-dashboard.jpg)
+![NYC traffic and crash analysis in Apache Superset](./data-fusion-dashboard.jpg)
 [Link to Dashboard as PDF](./data_fusion_dashboard.pdf)
 
 ## Key Takeaways
